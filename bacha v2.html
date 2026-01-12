@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bacha Sushi Shop | Neo-Tokyo Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --accent-pink: #db2ea0;
+            --accent-cyan: #17d3cd;
+            --accent-deep-blue: #253080;
+            --text-color: #ffffff;
+            --card-bg: rgba(37, 48, 128, 0.4);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-deep-blue);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-pink);
+        }
+
+        /* --- Sidebar Navigation (Desktop) --- */
+        .sidebar {
+            width: 80px;
+            height: 100vh;
+            background: #111;
+            border-right: 1px solid #333;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 0;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar:hover {
+            width: 200px;
+        }
+
+        .logo-icon {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar:hover .logo-icon {
+            writing-mode: horizontal-tb;
+            transform: rotate(0);
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            min-width: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-text {
+            white-space: nowrap;
+            opacity: 0;
+            margin-left: 1rem;
+            transform: translateX(-10px);
+            transition: 0.3s;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .sidebar:hover .nav-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-cyan);
+            border-right: 3px solid var(--accent-cyan);
+        }
+
+        /* --- Main Content Area --- */
+        .main-content {
+            margin-left: 80px; /* Width of sidebar */
+            width: calc(100% - 80px);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- Hero Section (Bento Style) --- */
+        .hero-bento {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .bento-box {
+            background-color: #222;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .bento-main {
+            grid-row: span 2;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://framerusercontent.com/images/OxiiAF2AaVsv66Ic4mAWArXq4.jpg');
+            background-size: cover;
+            background-position: center;
+            align-items: flex-start;
+        }
+
+        .bento-secondary {
+            background-color: var(--accent-deep-blue);
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .bento-tertiary {
+            background-color: #1a1a1a;
+            border: 2px solid var(--accent-pink);
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Kanit', sans-serif;
+            font-size: 6rem;
+            line-height: 0.9;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 4px 4px 0px var(--accent-pink);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* --- Marquee Text --- */
+        .marquee-container {
+            background: var(--accent-pink);
+            color: white;
+            padding: 1rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            transform: rotate(-2deg);
+            margin: 2rem -2rem;
+            width: 110%;
+            border-top: 2px solid white;
+            border-bottom: 2px solid white;
+            z-index: 10;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Menu Section (Tabs & Grid) --- */
+        .menu-container {
+            padding: 4rem 4rem;
+        }
+
+        .menu-header {
+            font-family: 'Kanit', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--accent-cyan);
+            text-align: center;
+        }
+
+        /* Stylish Tabs */
+        .tabs-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            position: sticky;
+            top: 20px;
+            z-index: 50;
+            padding: 10px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .tab-btn {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid #333;
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+            color: white;
+            box-shadow: 0 0 15px var(--accent-pink);
+        }
+
+        /* Grid Layout for Items */
+        .menu-grid {
+            display: none; /* JS toggles this */
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .menu-grid.active {
+            display: grid;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(23, 211, 205, 0.15);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-deep-blue);
+            transition: 0.3s;
+        }
+
+        .menu-card:hover::before {
+            background: var(--accent-cyan);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.4rem;
+            line-height: 1.2;
+            color: white;
+            font-weight: 600;
+        }
+
+        .card-price {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent-pink);
+            font-weight: 700;
+            font-size: 1.2rem;
+            white-space: nowrap;
+            margin-left: 1rem;
+            text-shadow: 0 0 10px rgba(219, 46, 160, 0.4);
+        }
+
+        .card-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .tag-vegan { background: rgba(76, 175, 80, 0.2); color: #4caf50; border: 1px solid #4caf50; }
+        .tag-spicy { background: rgba(255, 87, 34, 0.2); color: #ff5722; border: 1px solid #ff5722; }
+        .tag-new { background: rgba(23, 211, 205, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+
+        /* --- Footer --- */
+        footer {
+            background: #111;
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 4rem;
+        }
+
+        .socials a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: 0.3s;
+        }
+        .socials a:hover { color: var(--accent-pink); }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            
+            /* Sidebar becomes Bottom Bar */
+            .sidebar {
+                width: 100%;
+                height: 60px;
+                top: auto;
+                bottom: 0;
+                flex-direction: row;
+                padding: 0;
+                border-right: none;
+                border-top: 1px solid #333;
+            }
+            
+            .sidebar:hover { width: 100%; }
+            .logo-icon { display: none; }
+            .nav-items { flex-direction: row; justify-content: space-around; }
+            .nav-item { flex-direction: column; justify-content: center; height: 100%; padding: 0; border: none !important; }
+            .nav-text { display: none; } /* Icons only on mobile */
+            .nav-icon { font-size: 1.5rem; margin-bottom: 0; }
+            .nav-item.active { color: var(--accent-pink); }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                margin-bottom: 60px; /* Space for bottom bar */
+            }
+
+            .hero-bento {
+                height: auto;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .bento-main {
+                height: 50vh;
+                grid-row: span 1;
+            }
+            
+            .hero-title { font-size: 15vw; }
+
+            .menu-container { padding: 2rem 1rem; }
+            .menu-header { font-size: 2.5rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            
+            .tabs-wrapper {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .tab-btn { flex: 0 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-icon">BACHA</div>
+        <div class="nav-items">
+            <a href="#" class="nav-item active">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-text">Főoldal</span>
+            </a>
+            <a href="#menu" class="nav-item">
+                <span class="nav-icon">☰</span>
+                <span class="nav-text">Étlap</span>
+            </a>
+            <a href="#location" class="nav-item">
+                <span class="nav-icon">📍</span>
+                <span class="nav-text">Helyszín</span>
+            </a>
+            <a href="https://www.restaurantlogin.com/ordering/restaurant/menu?company_uid=0be97133-ee5c-46bc-88d7-d46cfa838f42&restaurant_uid=d4dac3f6-e60b-4a43-bb67-a22451bedfde&facebook=true/" class="nav-item">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-text">Rendelés</span>
+            </a>
+        </div>
+        <div style="height: 20px;"></div> <!-- Spacer -->
+    </nav>
+
+    <div class="main-content">
+        
+        <!-- Hero Section -->
+        <div class="hero-bento">
+            <div class="bento-box bento-main">
+                <h1 class="hero-title">Bacha<br>Sushi<br>Shop</h1>
+                <p class="hero-subtitle">Japán autentikus ízei <br> Sopron szívében.</p>
+            </div>
+            <!-- Dynamic Opening Hours Section -->
+            <div class="bento-box bento-secondary">
+                <h2 style="font-family:'Kanit'; font-size: 2rem; color: #fff; margin-bottom: 1rem;">MA NYITVA</h2>
+                <div id="dynamic-hours" style="font-size: 3rem; font-weight: 700; color: var(--accent-cyan);">11 - 21</div>
+                <p id="dynamic-day-text" style="color: #aaa; margin-top: 0.5rem;">...</p>
+            </div>
+            <div class="bento-box bento-tertiary">
+                <h3 style="color: var(--accent-pink); font-family: 'Kanit'; font-size: 1.5rem; margin-bottom: 1rem;">LEGNÉPSZERŰBB</h3>
+                <img src="https://framerusercontent.com/images/OxiiAF2AaVsv66Ic4mAWArXq4.jpg" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;" alt="Nakamoto Box">
+                <p style="color:white; font-weight: bold;">Nakamoto Box</p>
+            </div>
+        </div>
+
+        <!-- Marquee -->
+        <div class="marquee-container">
+            <div class="marquee-content">
+                FRISS SUSHI • SOPRON VÁRKERÜLET 90 • AUTENTIKUS ÍZEK • STREET FOOD • POKE BOWLS • SZÍVVEL KÉSZÜLT • BACHA SUSHI SHOP • 
+                FRISS SUSHI • SOPRON VÁRKERÜLET 90 • AUTENTIKUS ÍZEK • STREET FOOD • POKE BOWLS • SZÍVVEL KÉSZÜLT • BACHA SUSHI SHOP •
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu-container">
+            <h2 class="menu-header">Étlap Választék</h2>
+            
+            <div class="tabs-wrapper">
+                <button class="tab-btn active" onclick="filterMenu('combos', this)">Sushi Combok</button>
+                <button class="tab-btn" onclick="filterMenu('rolls', this)">Special Rollok</button>
+                <button class="tab-btn" onclick="filterMenu('classic', this)">Nigiri & Maki</button>
+                <button class="tab-btn" onclick="filterMenu('warm', this)">Wok & Bowls</button>
+                <button class="tab-btn" onclick="filterMenu('soups', this)">Levesek & Snack</button>
+                <button class="tab-btn" onclick="filterMenu('dessert', this)">Desszertek</button>
+            </div>
+
+            <!-- COMBOS -->
+            <div id="combos" class="menu-grid active">
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Nakamoto Box</span><span class="card-price">8 990 Ft</span></div>
+                    <div class="card-desc">24 db: 3 lazac-avokádó, 3 crunchy tonhal-wakame, 3 spicy tonhal, 3 crunchy teriyaki salmon, 12 db vegyes hosomaki.</div>
+                    <span class="tag tag-new">Bestseller</span>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">BACHA Classic 2.0</span><span class="card-price">6 990 Ft</span></div>
+                    <div class="card-desc">16 db: 2 lazac nigiri, 2 tonhal nigiri, 4 lazac hosomaki, 4 tonhal hosomaki, 4 California Roll.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Lazac Lover</span><span class="card-price">3 990 Ft</span></div>
+                    <div class="card-desc">10 db: 4 lazac-avokádó special roll, 4 lazac hosomaki, 2 lazac nigiri és edamame.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">#PCKFUTIN Vegan</span><span class="card-price">3 990 Ft</span></div>
+                    <div class="card-desc">12 db: 4 Sexy Barbie roll, 4 Daikon hosomaki, 4 marinált uborkás hosomaki, marinált tofu.</div>
+                    <span class="tag tag-vegan">Vegán</span>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">I LOVE SOPRON</span><span class="card-price">5 990 Ft</span></div>
+                    <div class="card-desc">19 db: 4 marinált uborka, 4 spicy baby répa, 4 lazac hoso, 4 tonhal hoso, 2 lazac nigiri, 1 spicy ebi.</div>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Tokyo Randi (2 fő)</span><span class="card-price">11 990 Ft</span></div>
+                    <div class="card-desc">24 db-os sushi válogatás a chef aktuális kedvenceiből. Tökéletes randevúkhoz.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">BACHA Családi tál</span><span class="card-price">16 990 Ft</span></div>
+                    <div class="card-desc">48 db prémium alapanyagokból készített összeválogatott sushik, nigirik, special rollok.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">BACHA Party tál</span><span class="card-price">19 990 Ft</span></div>
+                    <div class="card-desc">64 db prémium válogatás. A legnagyobb és legbőségesebb választásunk.</div>
+                </div>
+            </div>
+
+            <!-- SPECIAL ROLLS -->
+            <div id="rolls" class="menu-grid">
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Rich Boy</span><span class="card-price">2 990 Ft</span></div>
+                    <div class="card-desc">Philadelphia krémsajttal töltve, flambírozott lazaccal borítva és szarvasgombás mayo.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Rainbow Roll (8db)</span><span class="card-price">3 990 Ft</span></div>
+                    <div class="card-desc">Avokádó és philadelphia krémsajttal töltve, vöröstonhallal, lazaccal és avokádóval borítva.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Rich Girlz (8db)</span><span class="card-price">4 990 Ft</span></div>
+                    <div class="card-desc">Vörös tonhallal töltve, pikáns lazactatárral borítva, szarvasgombás majonéz és tobiko.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Spicy Crunchy Salmon</span><span class="card-price">2 290 Ft</span></div>
+                    <div class="card-desc">Lazac, avokádó és uborka fordítva tekerve spicy mayoval és ropogós hagymával.</div>
+                    <span class="tag tag-spicy">Csípős</span>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Crunchy Tunacream</span><span class="card-price">2 190 Ft</span></div>
+                    <div class="card-desc">Tonhalkrém, tengeri alga fordítva tekerve vegán mayoval és ropogós hagymával.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Sexy Barbie Vegan</span><span class="card-price">2 190 Ft</span></div>
+                    <div class="card-desc">Cékla, uborka, sriracha, fordítva tekerve pink rizsben, barbie mayo-val és fehér szezám.</div>
+                    <span class="tag tag-vegan">Vegán</span>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Hola Amigo Vegan</span><span class="card-price">2 290 Ft</span></div>
+                    <div class="card-desc">Kaliforniai paprika, avokádó fordítva tekerve sriracha és ropogós tortilla morzsában.</div>
+                    <span class="tag tag-vegan">Vegán</span>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Crunchy Salmon Teriyaki</span><span class="card-price">2 490 Ft</span></div>
+                    <div class="card-desc">Teriyaki lazac, uborka fordítva tekerve, unaghi szósz és ropogós hagyma.</div>
+                </div>
+            </div>
+
+            <!-- NIGIRI & MAKI -->
+            <div id="classic" class="menu-grid">
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Nigiri (1db)</span><span class="card-price">1 090 Ft-tól</span></div>
+                    <div class="card-desc">Válassz: Lazac, Vörös Tonhal, Ebi (Garnéla), Angolna, Avokádó, Tofu, Surimi.</div>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Veggie Maki (4db)</span><span class="card-price">990 Ft</span></div>
+                    <div class="card-desc">Marinált uborka, Japán retek, Tofu, Édesburgonya, Spárga, Avokádó.</div>
+                    <span class="tag tag-vegan">Vegán</span>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Halas Maki (4db)</span><span class="card-price">1 290 Ft</span></div>
+                    <div class="card-desc">Lazac, Vörös Tonhal, Cooked Tuna, Surimi, Ebi.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Gunkan Selection (1db)</span><span class="card-price">1 090 Ft</span></div>
+                    <div class="card-desc">Spicy Surimi, Edamame, Wakame. (Prémium: Lazac/Tuna 1290 Ft).</div>
+                </div>
+            </div>
+
+            <!-- WOK & BOWLS -->
+            <div id="warm" class="menu-grid">
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Poké Bowls</span><span class="card-price">3 990 Ft-tól</span></div>
+                    <div class="card-desc">Sushi rizs alappal. Veggie-Cékla (3990), Csirke (4490), Lazac (4490), Tonhal (4990).</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">PadThai</span><span class="card-price">2 990 Ft</span></div>
+                    <div class="card-desc">Thai pirított rizstészta. +Feltét: Csirke (990), Marha (1290), Garnéla (1490).</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Kao Pad</span><span class="card-price">2 990 Ft</span></div>
+                    <div class="card-desc">Thai sült rizs jázmin rizzsel. +Feltét: Csirke (990), Marha (1290), Garnéla (1490).</div>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Thai Curry</span><span class="card-price">3 990 Ft</span></div>
+                    <div class="card-desc">Sárga thai curry csirkével és jázmin rizzsel.</div>
+                    <span class="tag tag-spicy">Csípős</span>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Lazac Steak Teriyaki</span><span class="card-price">4 490 Ft</span></div>
+                    <div class="card-desc">Grillezett lazac teriyaki szósszal és sushi rizzsel.</div>
+                </div>
+            </div>
+
+            <!-- SOUPS & SNACKS -->
+            <div id="soups" class="menu-grid">
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Bacha Pho</span><span class="card-price">1 990 Ft</span></div>
+                    <div class="card-desc">Házi vietnámi pho leves, friss zöldségek, rizstészta.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Miso Leves</span><span class="card-price">1 290 Ft</span></div>
+                    <div class="card-desc">Tradicionális miso, tofuval, wakaméval, újhagymával.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Tom Yum Hot</span><span class="card-price">1 990 Ft</span></div>
+                    <div class="card-desc">Nagy tál Thai csípős-citromos leves gombával, répával.</div>
+                    <span class="tag tag-spicy">Csípős</span>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Tom Kha</span><span class="card-price">1 990 Ft</span></div>
+                    <div class="card-desc">Nagy tál Thai citromfüves kókusztej leves gombával.</div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Gyoza (3db)</span><span class="card-price">1 490 Ft</span></div>
+                    <div class="card-desc">Csirke vagy Zöldséges japán töltött tészta. (5db: 1990 Ft).</div>
+                </div>
+                 <div class="menu-card">
+                    <div class="card-header"><span class="card-title">Tempura Koong</span><span class="card-price">2 990 Ft</span></div>
+                    <div class="card-desc">Bundában sült rákok édes chili mártogatóssal.</div>
+                </div>
+            </div>
+
+            <!-- DESSERT -->
+            <div id="dessert" class="menu-grid">
+                <div class="menu-card" style="border-color: var(--accent-pink);">
+                    <div class="card-header"><span class="card-title">Mango Sticky Rice</span><span class="card-price">1 790 Ft</span></div>
+                    <div class="card-desc">Ragacsos rizs kókusztejjel és mangóval.</div>
+                </div>
+                <div class="menu-card" style="border-color: var(--accent-pink);">
+                    <div class="card-header"><span class="card-title">Ice Mochi Mix</span><span class="card-price">2 790 Ft</span></div>
+                    <div class="card-desc">Fagylalttal töltött rugalmas mochi tészta (matcha, mangó, kókusz, eper).</div>
+                </div>
+                <div class="menu-card" style="border-color: var(--accent-pink);">
+                    <div class="card-header"><span class="card-title">Choco Lava Cake</span><span class="card-price">1 790 Ft</span></div>
+                    <div class="card-desc">A csokirajongók álma! Kívül omlós, belül forró belga csokoládé.</div>
+                </div>
+                <div class="menu-card" style="border-color: var(--accent-pink);">
+                    <div class="card-header"><span class="card-title">Tápióka Puding</span><span class="card-price">1 490 Ft</span></div>
+                    <div class="card-desc">Könnyed krémes desszert apró tápiókagyöngyökkel és kókusztejjel.</div>
+                </div>
+                <div class="menu-card" style="border-color: var(--accent-pink);">
+                    <div class="card-header"><span class="card-title">Bacha Mochi Magic</span><span class="card-price">1 490 Ft</span></div>
+                    <div class="card-desc">Japán desszertválogatás, puha, rugalmas mochi tésztába rejtett töltelékek.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Footer -->
+        <footer id="location">
+            <h2 style="font-family:'Kanit'; color:white; margin-bottom: 2rem;">LÁTOGASS EL HOZZÁNK</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4rem; margin-bottom: 2rem;">
+                <div>
+                    <h4 style="color:var(--accent-cyan);">CÍMÜNK</h4>
+                    <p style="color:#888;">9400 Sopron, Várkerület 90</p>
+                </div>
+                <div>
+                    <h4 style="color:var(--accent-cyan);">KAPCSOLAT</h4>
+                    <p style="color:#888;">+36 30 087 2102</p>
+                </div>
+            </div>
+            <div class="socials">
+                <a href="#">IG</a>
+                <a href="#">FB</a>
+                <a href="#">TT</a>
+            </div>
+            <p style="margin-top:2rem; color:#444; font-size: 0.8rem;">© 2025 Bacha Sushi Shop.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Tab Logic ---
+        function filterMenu(category, btn) {
+            // Hide all grids
+            const grids = document.querySelectorAll('.menu-grid');
+            grids.forEach(g => g.classList.remove('active'));
+
+            // Show selected
+            document.getElementById(category).classList.add('active');
+
+            // Update buttons
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // --- Dynamic Opening Hours Logic ---
+        function updateOpeningStatus() {
+            const dayTextElement = document.getElementById('dynamic-day-text');
+            const hoursElement = document.getElementById('dynamic-hours');
+
+            // Arrays for Hungarian days
+            const days = ['Vasárnap', 'Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat'];
+            
+            // Get current date
+            const now = new Date();
+            const dayIndex = now.getDay(); // 0 is Sunday, 1 is Monday...
+            
+            const dayName = days[dayIndex];
+            
+            // Set the day text (e.g., "Hétfői Nyitvatartás")
+            // We append 'i' suffix logic simply (usually just 'i', but let's handle vowels if needed, though simple concatenation works for these specific words in a casual context, or strict grammar:
+            // Vasárnap -> Vasárnapi, Hétfő -> Hétfői, Kedd -> Keddi, Szerda -> Szerdai, Csütörtök -> Csütörtöki, Péntek -> Pénteki, Szombat -> Szombati
+            
+            let suffix = 'i';
+            // In Hungarian "Kedd" becomes "Keddi", but "Hétfő" becomes "Hétfői".
+            // The simple logic works for all except slightly weird pronunciation, but written it's fine.
+            
+            dayTextElement.innerText = `${dayName}${suffix} Nyitvatartás`;
+            
+            // Set hours (Defaulting to 11 - 21 as per request to keep it consistent, 
+            // but the structure is here if you want to change it per day).
+            hoursElement.innerText = "11 - 21"; 
+        }
+
+        // Run on load
+        document.addEventListener('DOMContentLoaded', updateOpeningStatus);
+    </script>
+</body>
+</html>
